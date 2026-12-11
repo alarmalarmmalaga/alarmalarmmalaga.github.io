@@ -1,8 +1,11 @@
 // src/components/Footer/Footer.jsx
-import React from 'react';
+import useTranslation from '../../hooks/useTranslation';
+import { pathFor } from '../../routes';
 import styles from './Footer.module.css';
 
 const Footer = () => {
+  const { t, language } = useTranslation();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.socialGrid}>
@@ -23,7 +26,8 @@ const Footer = () => {
         </a>
       </div>
       <div className={styles.footerLinks}>
-         <a href="/epk" className={styles.footerLink}>EPK / Press</a>
+        <a href={pathFor('booking', language)} className={styles.footerLink}>{t('booking_cta')}</a>
+        <a href={pathFor('epk', language)} className={styles.footerLink}>EPK / Press</a>
       </div>
       <p className={styles.copyright}>
         &copy; {new Date().getFullYear()} Alarm! Alarm! | Punk Rock Málaga

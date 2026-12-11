@@ -101,3 +101,42 @@
     line-height: 1.2;
   }
 }
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+}
+
+.heroLine {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.heroCta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.6rem;
+  background-color: var(--color-accent);
+  color: #000;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 3px solid #000;
+}
+
+.heroCta:hover,
+.heroCta:focus-visible {
+  background-color: #fff;
+  color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSection::after,
+  .bandName {
+    animation: none;
+  }
+}

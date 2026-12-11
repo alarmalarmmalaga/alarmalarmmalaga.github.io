@@ -1,5 +1,5 @@
 {
-  "name": "temp-vite-project",
+  "name": "alarm-alarm-website",
   "private": true,
   "version": "0.0.0",
   "engines": {
@@ -9,7 +9,7 @@
   "homepage": "https://alarmalarmpunk.com",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.js",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
