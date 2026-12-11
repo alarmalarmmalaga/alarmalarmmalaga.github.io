@@ -1,46 +1,21 @@
 // src/sections/EPK/EPK.jsx
-import React, { useEffect, useState } from 'react';
-import { supabase } from '../../supabaseClient';
+import { useSite } from '../../context/SiteContext';
+import PressList from '../../components/PressList';
+import { pathFor } from '../../routes';
+import { DOSSIER_URL, EMAIL } from '../../data/site';
 import styles from './EPK.module.css';
 import useTranslation from '../../hooks/useTranslation';
 
 const EPK = () => {
   const { t, language } = useTranslation();
-  const [assets, setAssets] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!supabase) {
-      console.warn('Supabase client not initialized. Press kit assets will not be available.');
-      setLoading(false);
-      return;
-    }
-
-    const fetchAssets = async () => {
-      const { data, error } = await supabase
-        .from('press_kit')
-        .select('*');
-
-      if (error) {
-        console.error('Error fetching press kit assets:', error);
-      } else {
-        // Show all assets from the table as requested
-        setAssets(data || []);
-      }
-      setLoading(false);
-    };
-
-    fetchAssets();
-  }, []);
-
-  // Default titles for fallback if translation system is not ready
-  const epkTitle = t('epk_title') === 'epk_title' ? 'Electronic Press Kit' : t('epk_title');
+  const { pressKit: assets, loading } = useSite();
 
   return (
     <div className={styles.epkPage}>
       <header className={styles.header}>
-        <h1 className={styles.title}>{epkTitle}</h1>
-        <p className={styles.subtitle}>Alarm! Alarm! | Punk Rock Málaga</p>
+        <h1 className={styles.title}>{t('epk_title')}</h1>
+        <p className={styles.subtitle}>Alarm! Alarm! | Punk Rock Málaga, Andalucía</p>
+        <a href={pathFor('booking', language)} className={styles.downloadButton}>{t('booking_cta')}</a>
       </header>
 
       <section className={styles.section}>
@@ -61,8 +36,7 @@ const EPK = () => {
                 <h3>{asset.label.toUpperCase()}</h3>
                 <p>{t('asset_promo_text')}</p>
                 <a
-                  href={asset.file_url}
-                  download
+                  href={`${asset.file_url}?download`}
                   className={styles.downloadButton}
                   aria-label={`Download ${asset.label}`}
                 >
@@ -77,7 +51,7 @@ const EPK = () => {
            <div className={styles.assetItem}>
              <h3>{t('official_dossier_label')}</h3>
              <p>{t('dossier_description')}</p>
-             <a href="https://sacimvemsixvqghmhxtd.supabase.co/storage/v1/object/public/press_kit/alarmdossier.pdf" target="_blank" rel="noopener noreferrer" className={styles.downloadButton}>
+             <a href={DOSSIER_URL} target="_blank" rel="noopener noreferrer" className={styles.downloadButton}>
                <i className="fa-solid fa-file-pdf"></i> {t('view_dossier_label')}
              </a>
            </div>
@@ -85,10 +59,15 @@ const EPK = () => {
       </section>
 
       <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>{t('press_title')}</h2>
+        <PressList lang={language} />
+      </section>
+
+      <section className={styles.section}>
         <h2 className={styles.sectionTitle}>{t('contact_booking_title')}</h2>
         <div className={styles.content}>
           <p className={styles.contactEmail}>
-            <i className="fa-solid fa-envelope"></i> <a href="mailto:alarmalarmmalaga@gmail.com">alarmalarmmalaga@gmail.com</a>
+            <i className="fa-solid fa-envelope"></i> <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>
         </div>
       </section>
@@ -110,7 +89,7 @@ const EPK = () => {
       </section>
 
       <footer className={styles.epkFooter}>
-        <a href={language === 'en' ? '/' : `/${language}/`} className={styles.backLink}>
+        <a href={pathFor('home', language)} className={styles.backLink}>
           <i className="fa-solid fa-arrow-left"></i> {t('back_to_main_site')}
         </a>
       </footer>

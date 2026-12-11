@@ -1,8 +1,7 @@
 // src/sections/Music/Music.jsx
 import styles from "./Music.module.css";
-import React, { useEffect, useState, useCallback } from 'react';
 import ErrorBoundary from '../../components/ErrorBoundary';
-import { supabase } from '../../supabaseClient';
+import { useSite } from '../../context/SiteContext';
 import useTranslation from '../../hooks/useTranslation';
 
 const SpotifyFallback = ({ url, t }) => (
@@ -23,51 +22,12 @@ const SpotifyFallback = ({ url, t }) => (
 
 const Music = () => {
   const { t } = useTranslation();
-  const initialData = window.__SITE_DATA__?.latestNoise || null;
-  const [noise, setNoise] = useState(initialData);
-
-  const fetchLatestNoise = useCallback(async () => {
-    if (!supabase) return;
-
-    const { data, error } = await supabase
-      .from('latest_noise')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .single();
-
-    if (error) {
-      console.error('Error fetching latest noise:', error);
-    } else {
-      setNoise(data);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchLatestNoise();
-
-    if (!supabase) return;
-
-    const channel = supabase
-      .channel('latest_noise_realtime')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'latest_noise' },
-        () => fetchLatestNoise()
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [fetchLatestNoise]);
+  const { latestNoise: noise } = useSite();
 
   if (!noise) return null;
 
   return (
     <section id="music" className={styles.musicSection}>
-      <meta name="description" content={`Stream the latest noise from Alarm! Alarm!: ${noise.title}. ${t('latest_noise_message')}`} />
-
       <div className={styles.heroReleaseContainer}>
         <div className={styles.heroReleaseInfo}>
           <h2 className={styles.sectionTitle}>{t('latest_noise_header')}: "{noise.title}"</h2>
@@ -77,7 +37,7 @@ const Music = () => {
           <div className={styles.ctaButtons}>
             {noise.bandcamp_url && (
               <a href={noise.bandcamp_url} target="_blank" rel="noopener noreferrer" className={styles.buyButton}>
-                <i className="fa-brands fa-bandcamp"></i> BUY ON BANDCAMP
+                <i className="fa-brands fa-bandcamp"></i> {t('buy_bandcamp')}
               </a>
             )}
           </div>
@@ -101,26 +61,26 @@ const Music = () => {
         </div>
       </div>
       <div className={styles.otherPlatforms}>
-        <h3 className={styles.otherPlatformsTitle}>DEPLOY OUR SOUND:</h3>
+        <h3 className={styles.otherPlatformsTitle}>{t('deploy_sound')}</h3>
         <div className={styles.platformGrid}>
           {noise.spotify_embed_url && (
              <a href={noise.spotify_embed_url.replace('/embed', '')} target="_blank" rel="noopener noreferrer" className={styles.platformLink}>
-               <i className="fa-brands fa-spotify"></i> <span>STREAM ON SPOTIFY</span>
+               <i className="fa-brands fa-spotify"></i> <span>{t('stream_spotify')}</span>
              </a>
           )}
           {noise.apple_music_url && (
             <a href={noise.apple_music_url} target="_blank" rel="noopener noreferrer" className={styles.platformLink}>
-              <i className="fa-brands fa-apple"></i> <span>STREAM ON APPLE MUSIC</span>
+              <i className="fa-brands fa-apple"></i> <span>{t('stream_apple')}</span>
             </a>
           )}
           {noise.bandcamp_url && (
             <a href={noise.bandcamp_url} target="_blank" rel="noopener noreferrer" className={styles.platformLink}>
-              <i className="fa-brands fa-bandcamp"></i> <span>BUY ON BANDCAMP</span>
+              <i className="fa-brands fa-bandcamp"></i> <span>{t('buy_bandcamp')}</span>
             </a>
           )}
           {noise.youtube_music_url && (
             <a href={noise.youtube_music_url} target="_blank" rel="noopener noreferrer" className={styles.platformLink}>
-              <i className="fa-brands fa-youtube"></i> <span>WATCH ON YOUTUBE</span>
+              <i className="fa-brands fa-youtube"></i> <span>{t('watch_youtube')}</span>
             </a>
           )}
         </div>

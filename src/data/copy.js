@@ -1,0 +1,40 @@
+// New site texts. A row with the same key in Supabase `site_strings` overrides these.
+const c = (es, en, de, jp) => ({ es, en, de, jp });
+
+export const COPY = {
+  seo_home_title: c('Alarm! Alarm! | Grupo de punk rock de Málaga (Andalucía)', 'Alarm! Alarm! | Punk rock band from Málaga, Andalusia, Spain', 'Alarm! Alarm! | Punkrock-Band aus Málaga, Andalusien', 'Alarm! Alarm! | スペイン・アンダルシア州マラガのパンクロックバンド'),
+  seo_home_desc: c('Trío de punk rock melódico de Málaga, Andalucía. Disponibles para festivales, salas y como teloneros. Discos, vídeos, conciertos y contratación.', 'Melodic punk rock trio from Málaga, Andalusia. Available for festivals, venues and support slots. Records, videos, shows and booking.', 'Melodisches Punkrock-Trio aus Málaga, Andalusien. Buchbar für Festivals, Clubs und als Vorband.', 'アンダルシア州マラガのメロディックパンク3人組。フェス、ライブハウス、オープニングアクトの出演を受付中。'),
+  seo_booking_title: c('Contratar grupo punk para festivales y teloneros en Andalucía | Alarm! Alarm!', 'Book a punk band for festivals and support slots in Spain | Alarm! Alarm!', 'Punkband für Festivals und als Vorband in Spanien buchen | Alarm! Alarm!', 'フェス・オープニングアクト出演依頼 | Alarm! Alarm!'),
+  seo_booking_desc: c('Alarm! Alarm!, grupo de punk rock de Málaga para festivales, salas y como teloneros en Andalucía. Conciertos, prensa, vídeos, dossier y email de contratación.', 'Alarm! Alarm!, a punk rock band from Málaga for festivals, venues and support slots. Past shows, press, videos, dossier and booking email.', 'Alarm! Alarm!, Punkrock aus Málaga für Festivals, Clubs und als Vorband. Konzerte, Presse, Videos und Booking-Kontakt.', 'マラガのパンクロックバンドAlarm! Alarm!の出演依頼。ライブ実績、メディア掲載、映像、連絡先。'),
+  seo_epk_title: c('EPK y dossier de prensa | Alarm! Alarm!, punk de Málaga', 'EPK and press kit | Alarm! Alarm!, punk from Málaga', 'Pressemappe | Alarm! Alarm!, Punk aus Málaga', 'プレスキット | Alarm! Alarm!（マラガのパンク）'),
+  seo_epk_desc: c('Biografía, fotos, logo, dossier técnico y noticias de Alarm! Alarm!, banda de punk rock de Málaga.', 'Biography, photos, logo, technical dossier and press coverage of Alarm! Alarm!, punk rock from Málaga.', 'Biografie, Fotos, Logo, Dossier und Presse von Alarm! Alarm! aus Málaga.', 'Alarm! Alarm!のバイオ、写真、ロゴ、資料、メディア掲載。'),
+
+  hero_line: c('Punk rock desde Málaga, Andalucía. Disponibles para festivales, salas y como teloneros.', 'Punk rock from Málaga, Andalusia. Available for festivals, venues and support slots.', 'Punkrock aus Málaga, Andalusien. Buchbar für Festivals, Clubs und als Vorband.', 'アンダルシア州マラガ発のパンクロック。フェス・ライブ・前座の出演受付中。'),
+  booking_cta: c('Contratación', 'Booking', 'Booking', '出演依頼'),
+  booking_h1: c('Contrata a Alarm! Alarm!', 'Book Alarm! Alarm!', 'Alarm! Alarm! buchen', 'Alarm! Alarm! 出演依頼'),
+  booking_intro: c(
+    'Alarm! Alarm! es un grupo de punk rock melódico de Málaga (Andalucía), formado en 2019. Somos un trío y buscamos festivales, conciertos en salas y fechas como teloneros en Andalucía y fuera.',
+    'Alarm! Alarm! is a melodic punk rock band from Málaga (Andalusia, Spain), formed in 2019. We are a three-piece looking for festivals, club shows and support slots in Andalusia and beyond.',
+    'Alarm! Alarm! ist eine melodische Punkrock-Band aus Málaga (Andalusien), gegründet 2019. Als Trio spielen wir Festivals, Clubshows und Support-Slots in Andalusien und darüber hinaus.',
+    'Alarm! Alarm!は2019年結成、アンダルシア州マラガのメロディックパンク3人組です。フェス、ライブハウス、オープニングアクトの出演を募集しています。'),
+  booking_email_title: c('Escríbenos', 'Get in touch', 'Kontakt', 'お問い合わせ'),
+  booking_email_hint: c('Cuéntanos fecha, ciudad, sala o festival y cartel.', 'Tell us the date, city, venue or festival and line-up.', 'Nenne uns Datum, Stadt, Location und Line-up.', '日程、都市、会場、出演者をお知らせください。'),
+  booking_dossier: c('Dossier: stage plot, input list y bio', 'Dossier: stage plot, input list and bio', 'Dossier: Stageplot, Inputliste und Bio', '資料：ステージプロット、インプットリスト、バイオ'),
+  booking_videos: c('Escúchanos y míranos en directo', 'Listen and watch', 'Hören und sehen', '音源と映像'),
+  booking_shows: c('Conciertos y festivales', 'Shows and festivals', 'Konzerte und Festivals', 'ライブ実績'),
+  faq_title: c('Preguntas frecuentes', 'FAQ', 'Häufige Fragen', 'よくある質問'),
+  faq_q1: c('¿Podéis ser teloneros de una banda en gira?', 'Can you open for a touring band?', 'Könnt ihr als Vorband spielen?', 'ツアーバンドの前座はできますか？'),
+  faq_a1: c('Sí. Por ejemplo, tocamos con The Rumjacks (Australia) en Jerez de la Frontera en mayo de 2026.', 'Yes. For example, we played with The Rumjacks (Australia) in Jerez de la Frontera in May 2026.', 'Ja. Im Mai 2026 haben wir zum Beispiel mit The Rumjacks (Australien) in Jerez gespielt.', 'はい。2026年5月にはヘレスでThe Rumjacks（オーストラリア）と共演しました。'),
+  faq_q2: c('¿Tocáis en festivales?', 'Do you play festivals?', 'Spielt ihr auf Festivals?', 'フェスに出演しますか？'),
+  faq_a2: c('Sí. Hemos tocado en Brisa, Malaga Shock Festival, Sinergy Music Fest, Compu Global Hiper Mega Fest y RIP MY TWENTIES FEST, entre otros.', 'Yes. We have played at Brisa, Malaga Shock Festival, Sinergy Music Fest, Compu Global Hiper Mega Fest and RIP MY TWENTIES FEST, among others.', 'Ja, u. a. Brisa, Malaga Shock Festival, Sinergy Music Fest, Compu Global Hiper Mega Fest und RIP MY TWENTIES FEST.', 'はい。Brisa、Malaga Shock Festival、Sinergy Music Fest、Compu Global Hiper Mega Fest、RIP MY TWENTIES FESTなどに出演しました。'),
+  faq_q3: c('¿De dónde sois y dónde tocáis?', 'Where are you based and where do you play?', 'Woher kommt ihr und wo spielt ihr?', '拠点と活動地域は？'),
+  faq_a3: c('Somos de Málaga. Hemos tocado en Málaga, Torremolinos, Fuengirola y Jerez, y escuchamos propuestas de toda Andalucía y de fuera.', 'We are from Málaga. We have played in Málaga, Torremolinos, Fuengirola and Jerez, and welcome offers from all over Andalusia and beyond.', 'Wir kommen aus Málaga, haben in Málaga, Torremolinos, Fuengirola und Jerez gespielt und freuen uns über Anfragen von überall.', 'マラガ出身です。マラガ、トレモリノス、フエンヒローラ、ヘレスで演奏しました。アンダルシア内外からの依頼を歓迎します。'),
+  press_title: c('En los medios', 'In the press', 'Presse', 'メディア掲載'),
+  upcoming_title: c('Próximos conciertos:', 'Upcoming shows:', 'Nächste Konzerte:', '今後のライブ：'),
+  tracklist_title: c('Canciones', 'Tracklist', 'Titelliste', '収録曲'),
+  buy_bandcamp: c('COMPRAR EN BANDCAMP', 'BUY ON BANDCAMP', 'AUF BANDCAMP KAUFEN', 'BANDCAMPで購入'),
+  deploy_sound: c('ESCÚCHANOS EN:', 'DEPLOY OUR SOUND:', 'HÖRT UNS AUF:', '配信サービス：'),
+  stream_spotify: c('ESCUCHAR EN SPOTIFY', 'STREAM ON SPOTIFY', 'AUF SPOTIFY HÖREN', 'SPOTIFYで聴く'),
+  stream_apple: c('ESCUCHAR EN APPLE MUSIC', 'STREAM ON APPLE MUSIC', 'AUF APPLE MUSIC HÖREN', 'APPLE MUSICで聴く'),
+  watch_youtube: c('VER EN YOUTUBE', 'WATCH ON YOUTUBE', 'AUF YOUTUBE ANSEHEN', 'YOUTUBEで見る'),
+};

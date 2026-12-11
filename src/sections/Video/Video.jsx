@@ -1,11 +1,11 @@
 // src/sections/Video/Video.jsx
 import styles from './Video.module.css';
 import useTranslation from '../../hooks/useTranslation';
+import { VIDEO_IDS } from '../../data/site';
 
 const Video = () => {
   const { t } = useTranslation();
-  const videoId1 = 'sNInMwOkwdw'; 
-  const videoId2 = 'HSVprxESFAs';
+  const [videoId1, videoId2] = VIDEO_IDS;
 
   return (
     <section id="video" className={styles.videoSection}>
@@ -17,7 +17,8 @@ const Video = () => {
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            title="Main Band Video"
+            title="Alarm! Alarm! - video 1"
+            loading="lazy"
           ></iframe>
         </div>
         <div className={`${styles.videoWrapper} ${styles.videoWrapperSmall}`}>
@@ -26,7 +27,8 @@ const Video = () => {
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            title="Live Band Video"
+            title="Alarm! Alarm! - video 2"
+            loading="lazy"
           ></iframe>
         </div>
       </div>

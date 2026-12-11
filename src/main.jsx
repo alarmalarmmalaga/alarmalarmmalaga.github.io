@@ -1,12 +1,15 @@
 import { StrictMode } from 'react';
-import { hydrateRoot } from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import './styles/global.css';
 import './index.css';
 import App from './App.jsx';
+import { SiteProvider } from './context/SiteContext';
 
-hydrateRoot(
-  document.getElementById('root'),
+// The prerendered HTML is for crawlers and first paint; React renders over it
+createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <SiteProvider path={window.location.pathname} initialData={window.__SITE_DATA__}>
+      <App />
+    </SiteProvider>
   </StrictMode>,
 );
